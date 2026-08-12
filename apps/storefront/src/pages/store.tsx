@@ -39,11 +39,11 @@ const Store = () => {
 
   return (
     <div className="min-h-screen pt-[72px] bg-surface-0">
-      <section className="bg-orange-50 py-12">
+      <section className="bg-ink-0 text-white py-14">
         <div className="content-container">
-          <span className="text-xs font-semibold uppercase tracking-wider text-orange-500 mb-2 block">{t.store.catalog}</span>
-          <h1 className="text-4xl font-bold text-text-100 tracking-tight">{t.store.title}</h1>
-          <p className="text-text-400 mt-2">{filtered.length} {t.store.count}</p>
+          <span className="text-xs font-semibold uppercase tracking-wider text-brand-400 mb-2 block">{t.store.catalog}</span>
+          <h1 className="text-4xl font-bold text-white tracking-tight">{t.store.title}</h1>
+          <p className="text-neutral-400 mt-2">{filtered.length} {t.store.count}</p>
         </div>
       </section>
 

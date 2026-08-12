@@ -5,10 +5,10 @@ const About = () => {
 
   return (
     <div className="min-h-screen pt-[104px] bg-surface-0">
-      <section className="bg-orange-50 py-14">
+      <section className="bg-ink-0 text-white py-16">
         <div className="content-container">
           <h1 className="text-4xl md:text-5xl font-display font-black tracking-tight">{t.about.title}</h1>
-          <p className="text-text-400 mt-3 text-lg max-w-2xl">{t.about.subtitle}</p>
+          <p className="text-neutral-400 mt-3 text-lg max-w-2xl">{t.about.subtitle}</p>
         </div>
       </section>
 
