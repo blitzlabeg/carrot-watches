@@ -12,7 +12,7 @@ const Contact = () => {
           <div className="text-6xl mb-6">✅</div>
           <h2 className="text-2xl font-display font-bold text-text-100 mb-3">{t.contact.success}</h2>
           <p className="text-text-400 mb-6">{t.contact.successDesc}</p>
-          <button onClick={() => setSubmitted(false)} className="text-brand-600 font-medium hover:text-brand-500">{t.contact.sendAnother}</button>
+          <button onClick={() => setSubmitted(false)} className="text-orange-500 font-medium hover:text-orange-500">{t.contact.sendAnother}</button>
         </div>
       </div>
     )
@@ -20,10 +20,10 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen pt-[104px] bg-surface-0">
-      <section className="bg-ink-0 text-white py-16">
+      <section className="bg-orange-50 py-14">
         <div className="content-container">
           <h1 className="text-4xl md:text-5xl font-display font-black tracking-tight">{t.contact.title}</h1>
-          <p className="text-neutral-400 mt-3">{t.contact.subtitle}</p>
+          <p className="text-text-400 mt-2">{t.contact.subtitle}</p>
         </div>
       </section>
 
@@ -57,7 +57,7 @@ const Contact = () => {
                 <label className="block text-sm font-medium text-text-200">{t.contact.formMessage}</label>
                 <textarea rows={5} className="w-full rounded-xl border border-border-2 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/20 resize-none bg-surface-0 text-text-100" />
               </div>
-              <button type="submit" className="bg-brand-500 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-brand-400 transition-colors">
+              <button type="submit" className="bg-orange-500 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-orange-600 transition-colors">
                 {t.contact.send}
               </button>
             </form>

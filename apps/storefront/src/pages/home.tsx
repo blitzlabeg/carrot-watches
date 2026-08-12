@@ -23,90 +23,80 @@ const Home = () => {
 
   return (
     <div className="flex flex-col bg-surface-0">
-      {/* ============ HERO ============ */}
-      <section className="relative bg-ink-0 text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
-        <div className="absolute -top-24 right-0 w-[500px] h-[500px] rounded-full bg-brand-500/15 blur-[130px]" />
-
-        <div className="content-container relative z-10 pt-40 pb-20 md:pt-48 md:pb-28">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2.5 mb-10">
-              <span className="h-2 w-2 rounded-full bg-brand-400 animate-pulse" />
-              <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-300">{t.hero.badge}</span>
-            </div>
-
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-black leading-[0.95] tracking-tight">
-              {t.hero.title1}
-              <br />
-              <span className="text-brand-400">{t.hero.title2}</span>
-              <br />
-              <span className="text-neutral-500">{t.hero.title3}</span>
+      {/* ===== HERO ===== */}
+      <section className="bg-gradient-to-b from-orange-50 to-white">
+        <div className="content-container grid grid-cols-1 lg:grid-cols-2 gap-10 items-center py-16 md:py-24">
+          <div>
+            <span className="inline-block text-sm font-semibold text-orange-600 bg-orange-100 px-4 py-1.5 rounded-full mb-6">
+              {t.hero.badge}
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-text-100 leading-[1.1]">
+              {t.hero.title1}{' '}
+              <span className="text-orange-500">{t.hero.title2}</span>{' '}
+              {t.hero.title3}
             </h1>
-
-            <p className="mt-8 text-lg md:text-xl text-neutral-400 max-w-xl leading-relaxed">
+            <p className="mt-6 text-lg text-text-400 max-w-lg leading-relaxed">
               {t.hero.description}
             </p>
-
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
-              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="group inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 text-white px-9 py-4 rounded-full font-semibold transition-all">
-                {t.hero.cta1} <ArrowRight className="w-5 h-5 rtl:rotate-180 group-hover:translate-x-1 transition-transform" />
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <Link
+                to="/$countryCode/store"
+                params={{ countryCode: cc }}
+                className="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full font-semibold transition-colors shadow-lg shadow-orange-500/25"
+              >
+                {t.hero.cta1} <ArrowRight className="w-5 h-5 rtl:rotate-180" />
               </Link>
-              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="inline-flex items-center justify-center gap-2 border border-neutral-700 hover:border-neutral-500 text-white px-9 py-4 rounded-full font-semibold transition-colors">
+              <Link
+                to="/$countryCode/store"
+                params={{ countryCode: cc }}
+                className="inline-flex items-center justify-center gap-2 border border-border-2 hover:border-orange-300 hover:text-orange-600 text-text-300 px-8 py-4 rounded-full font-semibold transition-colors"
+              >
                 {t.hero.cta2}
               </Link>
             </div>
+
+            <div className="mt-10 flex items-center gap-8">
+              {[["+500", t.hero.stat1], ["+1000", t.hero.stat2], ["12", t.hero.stat3]].map(([v, l]) => (
+                <div key={l}>
+                  <div className="text-2xl font-bold text-text-100">{v}</div>
+                  <div className="text-sm text-text-500 mt-0.5">{l}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-16 grid grid-cols-3 max-w-2xl gap-6 border-t border-neutral-800 pt-8">
-            {[["+500", t.hero.stat1], ["+1000", t.hero.stat2], ["12", t.hero.stat3]].map(([v, l]) => (
-              <div key={l}>
-                <div className="font-mono text-3xl md:text-4xl font-bold text-white">{v}</div>
-                <div className="text-sm text-neutral-500 mt-1">{l}</div>
-              </div>
-            ))}
+          {/* Hero image */}
+          <div className="hidden lg:flex justify-center">
+            <div className="w-[420px] h-[420px] rounded-full bg-orange-100 flex items-center justify-center">
+              <span className="text-[180px]">⌚</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ============ CATEGORIES ============ */}
+      {/* ===== CATEGORIES ===== */}
       {categories && categories.length > 0 && (
-        <section className="py-24 bg-surface-0">
+        <section className="py-16 bg-surface-0">
           <div className="content-container">
-            <div className="flex items-end justify-between mb-12">
-              <div>
-                <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">{t.home.categoriesLabel}</span>
-                <h2 className="text-4xl md:text-5xl font-display font-bold text-text-100 tracking-tight">
-                  {t.home.categoriesTitle1}<br />{t.home.categoriesTitle2}
-                </h2>
-              </div>
-              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-text-400 hover:text-text-100 transition-colors">
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-3xl font-bold text-text-100">{t.home.categoriesTitle1} {t.home.categoriesTitle2}</h2>
+              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="text-sm font-semibold text-orange-500 hover:text-orange-600 flex items-center gap-1">
                 {t.home.viewAll} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {categories.map((cat, i) => (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {categories.map((cat) => (
                 <Link
                   key={cat.id}
                   to="/$countryCode/categories/$handle"
                   params={{ countryCode: cc, handle: cat.handle }}
-                  className={`group relative rounded-2xl overflow-hidden border border-border-1 hover:border-ink-0 transition-all duration-300 ${
-                    i === 0 ? 'lg:col-span-2 lg:row-span-2 bg-ink-0 text-white' : 'bg-surface-1'
-                  }`}
+                  className="group flex flex-col items-center gap-3 p-8 rounded-2xl border border-border-1 hover:border-orange-200 hover:shadow-lg hover:shadow-orange-500/5 transition-all text-center"
                 >
-                  <div className={`p-7 ${i === 0 ? 'h-full flex flex-col justify-end min-h-[280px]' : ''}`}>
-                    <span className={`font-mono text-xs ${i === 0 ? 'text-neutral-500' : 'text-text-400'}`}>
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className={`mt-3 text-xl font-bold ${i === 0 ? 'text-2xl md:text-3xl text-white' : 'text-text-100 group-hover:text-brand-600 transition-colors'}`}>
-                      {cat.name}
-                    </h3>
-                    {i === 0 && (
-                      <span className="mt-4 inline-flex items-center gap-2 text-brand-400 font-medium">
-                        {t.home.browse} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-                      </span>
-                    )}
+                  <div className="w-16 h-16 rounded-full bg-surface-1 group-hover:bg-orange-50 flex items-center justify-center text-3xl transition-colors">
+                    ⌚
                   </div>
+                  <span className="text-sm font-semibold text-text-200 group-hover:text-orange-600 transition-colors">{cat.name}</span>
                 </Link>
               ))}
             </div>
@@ -114,44 +104,39 @@ const Home = () => {
         </section>
       )}
 
-      {/* ============ FEATURED PRODUCTS ============ */}
+      {/* ===== PRODUCTS ===== */}
       {products.length > 0 && (
-        <section className="py-24 bg-surface-1 border-y border-border-1">
+        <section className="py-16 bg-surface-1">
           <div className="content-container">
-            <div className="flex items-end justify-between mb-12">
-              <div>
-                <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">{t.home.productsLabel}</span>
-                <h2 className="text-4xl md:text-5xl font-display font-bold text-text-100 tracking-tight">
-                  {t.home.productsTitle}
-                </h2>
-              </div>
-              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-text-400 hover:text-text-100 transition-colors">
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-3xl font-bold text-text-100">{t.home.productsTitle}</h2>
+              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="text-sm font-semibold text-orange-500 hover:text-orange-600 flex items-center gap-1">
                 {t.home.allProducts} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
               {products.map((product: any) => (
                 <Link
                   key={product.id}
                   to="/$countryCode/products/$handle"
                   params={{ countryCode: cc, handle: product.handle }}
-                  className="group bg-surface-0 rounded-2xl overflow-hidden border border-border-1 hover:border-ink-0 hover:shadow-xl hover:shadow-ink-0/5 transition-all duration-300"
+                  className="group bg-surface-0 rounded-2xl overflow-hidden hover:shadow-lg hover:shadow-neutral-200/50 transition-all"
                 >
-                  <div className="aspect-square bg-surface-2 overflow-hidden flex items-center justify-center relative">
+                  <div className="aspect-square bg-surface-2 overflow-hidden flex items-center justify-center">
                     {product.thumbnail ? (
                       <img src={product.thumbnail} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                     ) : (
                       <span className="text-6xl group-hover:scale-110 transition-transform duration-500">⌚</span>
                     )}
-                    {product.variants?.[0]?.calculated_price && (
-                      <span className="absolute bottom-3 right-3 bg-ink-0 text-white text-xs font-bold px-3 py-1.5 rounded-full">
-                        {product.variants[0].calculated_price.calculated_amount.toLocaleString("ar-EG")} ج.م
-                      </span>
-                    )}
                   </div>
-                  <div className="p-5">
-                    <h3 className="font-bold text-text-100 leading-snug group-hover:text-brand-600 transition-colors">{product.title}</h3>
+                  <div className="p-4">
+                    <h3 className="font-semibold text-text-100 text-sm leading-snug group-hover:text-orange-600 transition-colors">{product.title}</h3>
+                    {product.variants?.[0]?.calculated_price && (
+                      <p className="mt-1.5 text-orange-500 font-bold">
+                        {product.variants[0].calculated_price.calculated_amount.toLocaleString("ar-EG")} ج.م
+                      </p>
+                    )}
                   </div>
                 </Link>
               ))}
@@ -160,40 +145,37 @@ const Home = () => {
         </section>
       )}
 
-      {/* ============ WHY US ============ */}
-      <section className="py-24 bg-surface-0">
+      {/* ===== WHY US ===== */}
+      <section className="py-16 bg-surface-0">
         <div className="content-container">
-          <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">{t.home.whyLabel}</span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-text-100 tracking-tight mb-14">
-            {t.home.whyTitle}
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border-1 overflow-hidden rounded-2xl border border-border-1">
-            {[t.home.why1, t.home.why2, t.home.why3, t.home.why4].map((f, i) => (
-              <div key={i} className="bg-surface-0 p-8 hover:bg-ink-0 hover:text-white transition-colors duration-300 group">
-                <span className="font-mono text-sm text-brand-600 group-hover:text-brand-400">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-3 text-lg font-bold">{f.title}</h3>
-                <p className="mt-2 text-sm text-text-400 group-hover:text-neutral-400 leading-relaxed">{f.desc}</p>
+          <h2 className="text-3xl font-bold text-text-100 mb-10 text-center">{t.home.whyTitle}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            {[
+              { icon: "✅", title: t.home.why1.title, desc: t.home.why1.desc },
+              { icon: "🚚", title: t.home.why2.title, desc: t.home.why2.desc },
+              { icon: "↩️", title: t.home.why3.title, desc: t.home.why3.desc },
+              { icon: "💰", title: t.home.why4.title, desc: t.home.why4.desc },
+            ].map((f) => (
+              <div key={f.title} className="text-center p-6">
+                <div className="w-14 h-14 rounded-full bg-orange-50 flex items-center justify-center text-2xl mx-auto mb-4">{f.icon}</div>
+                <h3 className="font-semibold text-text-100 mb-2">{f.title}</h3>
+                <p className="text-sm text-text-400 leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ============ CTA ============ */}
-      <section className="py-24 bg-ink-0 text-white relative overflow-hidden">
-        <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-brand-500/10 blur-[100px]" />
-        <div className="content-container relative z-10 text-center">
-          <h2 className="text-4xl md:text-6xl font-display font-black tracking-tight">{t.home.ctaTitle}</h2>
-          <p className="mt-5 text-lg text-neutral-400 max-w-xl mx-auto">{t.home.ctaDesc}</p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/$countryCode/store" params={{ countryCode: cc }} className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white px-9 py-4 rounded-full font-semibold transition-all">
-              {t.hero.cta1} <ArrowRight className="w-5 h-5 rtl:rotate-180" />
-            </Link>
-            <Link to="/$countryCode/contact" params={{ countryCode: cc }} className="inline-flex items-center gap-2 border border-neutral-700 hover:border-neutral-500 text-white px-9 py-4 rounded-full font-semibold transition-colors">
-              {t.home.contactUs}
-            </Link>
+      {/* ===== CTA ===== */}
+      <section className="py-16 bg-orange-500">
+        <div className="content-container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-start">
+          <div>
+            <h2 className="text-3xl font-bold text-white">{t.home.ctaTitle}</h2>
+            <p className="text-orange-100 mt-2">{t.home.ctaDesc}</p>
           </div>
+          <Link to="/$countryCode/store" params={{ countryCode: cc }} className="inline-flex items-center gap-2 bg-surface-0 text-orange-600 px-8 py-4 rounded-full font-semibold hover:bg-orange-50 transition-colors">
+            {t.hero.cta1} <ArrowRight className="w-5 h-5 rtl:rotate-180" />
+          </Link>
         </div>
       </section>
     </div>

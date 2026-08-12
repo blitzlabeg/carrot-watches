@@ -5,10 +5,10 @@ const About = () => {
 
   return (
     <div className="min-h-screen pt-[104px] bg-surface-0">
-      <section className="bg-ink-0 text-white py-20">
+      <section className="bg-orange-50 py-14">
         <div className="content-container">
           <h1 className="text-4xl md:text-5xl font-display font-black tracking-tight">{t.about.title}</h1>
-          <p className="text-neutral-400 mt-4 text-lg max-w-2xl">{t.about.subtitle}</p>
+          <p className="text-text-400 mt-3 text-lg max-w-2xl">{t.about.subtitle}</p>
         </div>
       </section>
 
@@ -23,7 +23,7 @@ const About = () => {
           <div className="grid grid-cols-2 gap-4">
             {[["+500", t.about.watches], ["+1000", t.about.clients], ["12", t.about.warranty], ["24/7", t.about.support]].map(([v, l]) => (
               <div key={l} className="bg-surface-1 rounded-2xl p-8 text-center">
-                <div className="text-3xl font-bold text-brand-600">{v}</div>
+                <div className="text-3xl font-bold text-orange-500">{v}</div>
                 <div className="text-sm text-text-400 mt-2">{l}</div>
               </div>
             ))}

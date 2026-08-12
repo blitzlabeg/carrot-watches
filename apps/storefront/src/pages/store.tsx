@@ -38,12 +38,12 @@ const Store = () => {
   }, [products, search, sortBy, activeCat])
 
   return (
-    <div className="min-h-screen pt-[104px] bg-surface-0">
-      <section className="bg-ink-0 text-white py-14">
+    <div className="min-h-screen pt-[72px] bg-surface-0">
+      <section className="bg-orange-50 py-12">
         <div className="content-container">
-          <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-400 mb-3 block">{t.store.catalog}</span>
-          <h1 className="text-4xl md:text-5xl font-display font-black tracking-tight">{t.store.title}</h1>
-          <p className="text-neutral-400 mt-2">{filtered.length} {t.store.count}</p>
+          <span className="text-xs font-semibold uppercase tracking-wider text-orange-500 mb-2 block">{t.store.catalog}</span>
+          <h1 className="text-4xl font-bold text-text-100 tracking-tight">{t.store.title}</h1>
+          <p className="text-text-400 mt-2">{filtered.length} {t.store.count}</p>
         </div>
       </section>
 
@@ -55,7 +55,7 @@ const Store = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t.store.search}
-              className="w-full rounded-full border border-border-2 px-5 py-3 text-sm focus:outline-none focus:border-ink-0 focus:ring-1 focus:ring-ink-0/10 bg-surface-0 text-text-100 placeholder:text-text-400"
+              className="w-full rounded-full border border-border-2 px-5 py-3 text-sm focus:outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-400/20 bg-surface-0 text-text-100 placeholder:text-text-500"
             />
           </div>
           <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="rounded-full border border-border-2 px-5 py-3 text-sm focus:outline-none bg-surface-0 text-text-100">
@@ -67,11 +67,11 @@ const Store = () => {
         </div>
 
         <div className="flex flex-wrap gap-2 mb-10">
-          <button onClick={() => setActiveCat(null)} className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${!activeCat ? "bg-ink-0 text-white" : "bg-surface-1 text-text-300 hover:bg-surface-2"}`}>
+          <button onClick={() => setActiveCat(null)} className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${!activeCat ? "bg-orange-500 text-white" : "bg-surface-2 text-text-300 hover:bg-neutral-200"}`}>
             {t.store.all}
           </button>
           {categories?.map((cat) => (
-            <button key={cat.id} onClick={() => setActiveCat(activeCat === cat.id ? null : cat.id)} className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${activeCat === cat.id ? "bg-ink-0 text-white" : "bg-surface-1 text-text-300 hover:bg-surface-2"}`}>
+            <button key={cat.id} onClick={() => setActiveCat(activeCat === cat.id ? null : cat.id)} className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${activeCat === cat.id ? "bg-orange-500 text-white" : "bg-surface-2 text-text-300 hover:bg-neutral-200"}`}>
               {cat.name}
             </button>
           ))}
@@ -83,13 +83,13 @@ const Store = () => {
             <p className="text-text-400">{t.store.empty}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
             {filtered.map((product: any) => (
               <Link
                 key={product.id}
                 to="/$countryCode/products/$handle"
                 params={{ countryCode, handle: product.handle }}
-                className="group bg-surface-0 rounded-2xl overflow-hidden border border-border-1 hover:border-ink-0 hover:shadow-xl hover:shadow-ink-0/5 transition-all duration-300"
+                className="group bg-surface-0 rounded-2xl overflow-hidden border border-border-1 hover:shadow-lg hover:shadow-neutral-200/50 transition-all duration-300"
               >
                 <div className="aspect-square bg-surface-2 overflow-hidden flex items-center justify-center relative">
                   {product.thumbnail ? (
@@ -97,14 +97,14 @@ const Store = () => {
                   ) : (
                     <span className="text-6xl group-hover:scale-110 transition-transform duration-500">⌚</span>
                   )}
-                  {product.variants?.[0]?.calculated_price && (
-                    <span className="absolute bottom-3 right-3 bg-ink-0 text-white text-xs font-bold px-3 py-1.5 rounded-full">
-                      {product.variants[0].calculated_price.calculated_amount.toLocaleString(locale)} {currency}
-                    </span>
-                  )}
                 </div>
-                <div className="p-5">
-                  <h3 className="font-bold text-text-100 leading-snug group-hover:text-brand-600 transition-colors">{product.title}</h3>
+                <div className="p-4">
+                  <h3 className="font-semibold text-text-100 text-sm leading-snug group-hover:text-orange-600 transition-colors">{product.title}</h3>
+                  {product.variants?.[0]?.calculated_price && (
+                    <p className="mt-1.5 text-orange-500 font-bold">
+                      {product.variants[0].calculated_price.calculated_amount.toLocaleString(locale)} {currency}
+                    </p>
+                  )}
                 </div>
               </Link>
             ))}
