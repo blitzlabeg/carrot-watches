@@ -24,6 +24,7 @@ import { Route as CountryCodeReturnsRouteImport } from './routes/$countryCode/re
 import { Route as CountryCodePrivacyRouteImport } from './routes/$countryCode/privacy'
 import { Route as CountryCodePaymentsRouteImport } from './routes/$countryCode/payments'
 import { Route as CountryCodeOurStoryRouteImport } from './routes/$countryCode/our-story'
+import { Route as CountryCodeGalleryRouteImport } from './routes/$countryCode/gallery'
 import { Route as CountryCodeFaqRouteImport } from './routes/$countryCode/faq'
 import { Route as CountryCodeContactRouteImport } from './routes/$countryCode/contact'
 import { Route as CountryCodeCheckoutRouteImport } from './routes/$countryCode/checkout'
@@ -112,6 +113,11 @@ const CountryCodePaymentsRoute = CountryCodePaymentsRouteImport.update({
 const CountryCodeOurStoryRoute = CountryCodeOurStoryRouteImport.update({
   id: '/our-story',
   path: '/our-story',
+  getParentRoute: () => CountryCodeRoute,
+} as any)
+const CountryCodeGalleryRoute = CountryCodeGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => CountryCodeRoute,
 } as any)
 const CountryCodeFaqRoute = CountryCodeFaqRouteImport.update({
@@ -206,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/$countryCode/checkout': typeof CountryCodeCheckoutRoute
   '/$countryCode/contact': typeof CountryCodeContactRoute
   '/$countryCode/faq': typeof CountryCodeFaqRoute
+  '/$countryCode/gallery': typeof CountryCodeGalleryRoute
   '/$countryCode/our-story': typeof CountryCodeOurStoryRoute
   '/$countryCode/payments': typeof CountryCodePaymentsRoute
   '/$countryCode/privacy': typeof CountryCodePrivacyRoute
@@ -235,6 +242,7 @@ export interface FileRoutesByTo {
   '/$countryCode/checkout': typeof CountryCodeCheckoutRoute
   '/$countryCode/contact': typeof CountryCodeContactRoute
   '/$countryCode/faq': typeof CountryCodeFaqRoute
+  '/$countryCode/gallery': typeof CountryCodeGalleryRoute
   '/$countryCode/our-story': typeof CountryCodeOurStoryRoute
   '/$countryCode/payments': typeof CountryCodePaymentsRoute
   '/$countryCode/privacy': typeof CountryCodePrivacyRoute
@@ -267,6 +275,7 @@ export interface FileRoutesById {
   '/$countryCode/checkout': typeof CountryCodeCheckoutRoute
   '/$countryCode/contact': typeof CountryCodeContactRoute
   '/$countryCode/faq': typeof CountryCodeFaqRoute
+  '/$countryCode/gallery': typeof CountryCodeGalleryRoute
   '/$countryCode/our-story': typeof CountryCodeOurStoryRoute
   '/$countryCode/payments': typeof CountryCodePaymentsRoute
   '/$countryCode/privacy': typeof CountryCodePrivacyRoute
@@ -300,6 +309,7 @@ export interface FileRouteTypes {
     | '/$countryCode/checkout'
     | '/$countryCode/contact'
     | '/$countryCode/faq'
+    | '/$countryCode/gallery'
     | '/$countryCode/our-story'
     | '/$countryCode/payments'
     | '/$countryCode/privacy'
@@ -329,6 +339,7 @@ export interface FileRouteTypes {
     | '/$countryCode/checkout'
     | '/$countryCode/contact'
     | '/$countryCode/faq'
+    | '/$countryCode/gallery'
     | '/$countryCode/our-story'
     | '/$countryCode/payments'
     | '/$countryCode/privacy'
@@ -360,6 +371,7 @@ export interface FileRouteTypes {
     | '/$countryCode/checkout'
     | '/$countryCode/contact'
     | '/$countryCode/faq'
+    | '/$countryCode/gallery'
     | '/$countryCode/our-story'
     | '/$countryCode/payments'
     | '/$countryCode/privacy'
@@ -494,6 +506,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CountryCodeOurStoryRouteImport
       parentRoute: typeof CountryCodeRoute
     }
+    '/$countryCode/gallery': {
+      id: '/$countryCode/gallery'
+      path: '/gallery'
+      fullPath: '/$countryCode/gallery'
+      preLoaderRoute: typeof CountryCodeGalleryRouteImport
+      parentRoute: typeof CountryCodeRoute
+    }
     '/$countryCode/faq': {
       id: '/$countryCode/faq'
       path: '/faq'
@@ -618,6 +637,7 @@ interface CountryCodeRouteChildren {
   CountryCodeCheckoutRoute: typeof CountryCodeCheckoutRoute
   CountryCodeContactRoute: typeof CountryCodeContactRoute
   CountryCodeFaqRoute: typeof CountryCodeFaqRoute
+  CountryCodeGalleryRoute: typeof CountryCodeGalleryRoute
   CountryCodeOurStoryRoute: typeof CountryCodeOurStoryRoute
   CountryCodePaymentsRoute: typeof CountryCodePaymentsRoute
   CountryCodePrivacyRoute: typeof CountryCodePrivacyRoute
@@ -640,6 +660,7 @@ const CountryCodeRouteChildren: CountryCodeRouteChildren = {
   CountryCodeCheckoutRoute: CountryCodeCheckoutRoute,
   CountryCodeContactRoute: CountryCodeContactRoute,
   CountryCodeFaqRoute: CountryCodeFaqRoute,
+  CountryCodeGalleryRoute: CountryCodeGalleryRoute,
   CountryCodeOurStoryRoute: CountryCodeOurStoryRoute,
   CountryCodePaymentsRoute: CountryCodePaymentsRoute,
   CountryCodePrivacyRoute: CountryCodePrivacyRoute,

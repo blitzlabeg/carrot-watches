@@ -39,8 +39,8 @@ export const Route = createFileRoute("/$countryCode/")({
     }
   },
   head: () => {
-    const title = `Welcome to Medusa Store`
-    const description = `Discover our curated collection of products. Browse our latest featured items and shop with confidence.`
+    const title = `CARROT — ساعات وإكسسوارات | Watches & Accessories`
+    const description = `ساعات وإكسسوارات مميزة — كلاسيكية وعصرية وذكية، مع ضمان حقيقي.`
 
     return {
       meta: [

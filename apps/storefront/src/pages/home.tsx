@@ -1,138 +1,201 @@
-import { useLocation, useLoaderData, Link } from "@tanstack/react-router"
-import { getCountryCodeFromPath } from "@/lib/utils/region"
+import { useLoaderData, Link } from "@tanstack/react-router"
 import { useProducts } from "@/lib/hooks/use-products"
-import { useCollections } from "@/lib/hooks/use-collections"
-import { ProductGrid } from "@/components/sections/product-grid"
-import { LifestyleEditorial } from "@/components/sections/lifestyle-editorial"
-import { CollectionShowcase } from "@/components/sections/collection-showcase"
-import { Newsletter } from "@/components/sections/newsletter"
-import { VideoTestimonials } from "@/components/sections/video-testimonials"
+import { useCategories } from "@/lib/hooks/use-categories"
+import { useTranslation } from "@/lib/i18n/context"
 import { ArrowRight } from "@medusajs/icons"
-import { HttpTypes } from "@medusajs/types"
 
-/**
- * Home Page - Premium Athleisure Storefront
- *
- * Features:
- * - Hero banner with CTA
- * - Featured collections
- * - Bestseller products with Quick Buy
- * - Lifestyle editorial section
- * - Promo campaign banner
- * - Newsletter signup
- */
 const Home = () => {
-  const location = useLocation()
   const { region } = useLoaderData({ from: "/$countryCode/" })
-  const countryCode = getCountryCodeFromPath(location.pathname) || "us"
+  const { t } = useTranslation()
+  const cc = region?.countries?.[0]?.iso_2 || "eg"
 
-  // Fetch featured products (showing first 8 products as bestsellers)
+  const { data: categories } = useCategories({
+    fields: "id,name,handle",
+    queryParams: { parent_category_id: "null", limit: 8 },
+  })
+
   const { data: productsData } = useProducts({
     region_id: region?.id,
-    query_params: { 
-      limit: 8,
-      fields: "id,title,handle,thumbnail,*images,*variants,*variants.calculated_price",
-    },
+    query_params: { limit: 8, fields: "id,title,handle,thumbnail,*variants,*variants.calculated_price" },
   })
 
-  // Fetch collections for showcase
-  const { data: collections } = useCollections({
-    fields: "id,title,handle",
-  })
-
-  const collectionsWithImages = collections
-    ? [
-        {
-          id: collections[0]?.id || "",
-          title: collections[0]?.title || "",
-          handle: collections[0]?.handle || "",
-          imageUrl: "https://cdn.mignite.app/ws/works_01KGFKTHDC6ZD3WS7GQTX8992N/NanoBanana-2026-02-04-01KGMCGE8HA4MP3JQAJ1PAEGGX.png",
-        },
-        {
-          id: collections[1]?.id || "",
-          title: collections[1]?.title || "",
-          handle: collections[1]?.handle || "",
-          imageUrl: "https://cdn.mignite.app/ws/works_01KGFKTHDC6ZD3WS7GQTX8992N/NanoBanana-2026-02-04-1--01KGMCJ09NGECFMM8QVAY13MY3.png",
-        },
-        {
-          id: collections.find((c: HttpTypes.StoreCollection) => c.handle === "outer-layers")?.id || collections[2]?.id || "",
-          title: collections.find((c: HttpTypes.StoreCollection) => c.handle === "outer-layers")?.title || collections[2]?.title || "",
-          handle: "outer-layers",
-          imageUrl: "https://cdn.mignite.app/ws/works_01KGFKTHDC6ZD3WS7GQTX8992N/Gro-nano_banana_pro_20260204_133831_1--01KGMCNPB3SC30ZKSH1ZPWX149.jpeg",
-        },
-      ]
-    : []
+  const products = productsData?.pages?.[0]?.products || []
 
   return (
-    <div className="min-h-screen">
-      {/* Sticky background video */}
-      <div className="sticky top-0 w-full h-[100vh] overflow-hidden -z-10">
-        <video
-          src="https://cdn.mignite.app/ws/works_01KGFKTHDC6ZD3WS7GQTX8992N/Bring_a_bit_202602041404_u6uf6-01KGMC3H3BPBGYA1KXAMFFT0AM.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover"
-          style={{ objectPosition: "center center" }}
-        />
-      </div>
+    <div className="flex flex-col bg-surface-0">
+      {/* ============ HERO ============ */}
+      <section className="relative bg-ink-0 text-white overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '64px 64px' }} />
+        <div className="absolute -top-24 right-0 w-[500px] h-[500px] rounded-full bg-brand-500/15 blur-[130px]" />
 
-      {/* Hero content that scrolls */}
-      <div className="relative -mt-[100vh] pt-48 h-[100vh] flex items-center justify-center">
-        <div className="content-container text-center">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-semibold text-neutral-900 mb-6 tracking-tight">
-            Movement, simplified.
-          </h1>
-          <p className="md:text-xl mb-8 max-w-2xl mx-auto text-white">
-            Scandinavian-inspired athleisure designed for everyday balance.
-          </p>
-          <Link
-            to="/$countryCode/collections/$handle"
-            params={{ countryCode, handle: "core-essentials" }}
-            className="inline-flex items-center gap-2 bg-neutral-900 text-neutral-50 px-8 py-4 hover:bg-neutral-800 transition-colors uppercase text-xs font-semibold tracking-wider"
-          >
-            Shop Core Essentials
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+        <div className="content-container relative z-10 pt-40 pb-20 md:pt-48 md:pb-28">
+          <div className="max-w-4xl">
+            <div className="inline-flex items-center gap-2.5 mb-10">
+              <span className="h-2 w-2 rounded-full bg-brand-400 animate-pulse" />
+              <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-300">{t.hero.badge}</span>
+            </div>
+
+            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-black leading-[0.95] tracking-tight">
+              {t.hero.title1}
+              <br />
+              <span className="text-brand-400">{t.hero.title2}</span>
+              <br />
+              <span className="text-neutral-500">{t.hero.title3}</span>
+            </h1>
+
+            <p className="mt-8 text-lg md:text-xl text-neutral-400 max-w-xl leading-relaxed">
+              {t.hero.description}
+            </p>
+
+            <div className="mt-10 flex flex-col sm:flex-row gap-4">
+              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="group inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 text-white px-9 py-4 rounded-full font-semibold transition-all">
+                {t.hero.cta1} <ArrowRight className="w-5 h-5 rtl:rotate-180 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="inline-flex items-center justify-center gap-2 border border-neutral-700 hover:border-neutral-500 text-white px-9 py-4 rounded-full font-semibold transition-colors">
+                {t.hero.cta2}
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-16 grid grid-cols-3 max-w-2xl gap-6 border-t border-neutral-800 pt-8">
+            {[["+500", t.hero.stat1], ["+1000", t.hero.stat2], ["12", t.hero.stat3]].map(([v, l]) => (
+              <div key={l}>
+                <div className="font-mono text-3xl md:text-4xl font-bold text-white">{v}</div>
+                <div className="text-sm text-neutral-500 mt-1">{l}</div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Content wrapper with background that slides over video */}
-      <div className="relative z-20 bg-white">
-        {/* Featured Products Grid */}
-        {productsData && productsData.pages?.[0]?.products && (
-          <ProductGrid
-            title="Elevated essentials for everyday."
-            description="Functional athleisure made of premium materials to improve your life in small but mighty ways."
-            products={productsData.pages[0].products as { id: string; title: string; handle: string; thumbnail?: string; variants?: Array<{ id: string; calculated_price?: { calculated_amount: number; currency_code: string } }> }[]}
-            countryCode={countryCode}
-            showQuickBuy={true}
-          />
-        )}
+      {/* ============ CATEGORIES ============ */}
+      {categories && categories.length > 0 && (
+        <section className="py-24 bg-surface-0">
+          <div className="content-container">
+            <div className="flex items-end justify-between mb-12">
+              <div>
+                <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">{t.home.categoriesLabel}</span>
+                <h2 className="text-4xl md:text-5xl font-display font-bold text-text-100 tracking-tight">
+                  {t.home.categoriesTitle1}<br />{t.home.categoriesTitle2}
+                </h2>
+              </div>
+              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-text-400 hover:text-text-100 transition-colors">
+                {t.home.viewAll} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </Link>
+            </div>
 
-
-
-      {/* Lifestyle Editorial */}
-      <LifestyleEditorial
-        title="Built for the in-between"
-        description="Essentials is built for the in-between moments — the walk to the studio, the coffee after training, the quiet hours at home."
-        ctaText="Our Story"
-        ctaHref={`/${countryCode}/about`}
-        imageUrl="https://cdn.mignite.app/ws/works_01KGFKTHDC6ZD3WS7GQTX8992N/nano_banana_pro_20260204_141238_1-01KGMCQQ1KXNTY3K55VA3T84KE.png"
-      />
-
-      {/* Collection Showcase */}
-      {collectionsWithImages.length > 0 && (
-        <CollectionShowcase collections={collectionsWithImages} countryCode={countryCode} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {categories.map((cat, i) => (
+                <Link
+                  key={cat.id}
+                  to="/$countryCode/categories/$handle"
+                  params={{ countryCode: cc, handle: cat.handle }}
+                  className={`group relative rounded-2xl overflow-hidden border border-border-1 hover:border-ink-0 transition-all duration-300 ${
+                    i === 0 ? 'lg:col-span-2 lg:row-span-2 bg-ink-0 text-white' : 'bg-surface-1'
+                  }`}
+                >
+                  <div className={`p-7 ${i === 0 ? 'h-full flex flex-col justify-end min-h-[280px]' : ''}`}>
+                    <span className={`font-mono text-xs ${i === 0 ? 'text-neutral-500' : 'text-text-400'}`}>
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className={`mt-3 text-xl font-bold ${i === 0 ? 'text-2xl md:text-3xl text-white' : 'text-text-100 group-hover:text-brand-600 transition-colors'}`}>
+                      {cat.name}
+                    </h3>
+                    {i === 0 && (
+                      <span className="mt-4 inline-flex items-center gap-2 text-brand-400 font-medium">
+                        {t.home.browse} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                      </span>
+                    )}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       )}
 
-        {/* Video & Testimonials */}
-        <VideoTestimonials />
+      {/* ============ FEATURED PRODUCTS ============ */}
+      {products.length > 0 && (
+        <section className="py-24 bg-surface-1 border-y border-border-1">
+          <div className="content-container">
+            <div className="flex items-end justify-between mb-12">
+              <div>
+                <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">{t.home.productsLabel}</span>
+                <h2 className="text-4xl md:text-5xl font-display font-bold text-text-100 tracking-tight">
+                  {t.home.productsTitle}
+                </h2>
+              </div>
+              <Link to="/$countryCode/store" params={{ countryCode: cc }} className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-text-400 hover:text-text-100 transition-colors">
+                {t.home.allProducts} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </Link>
+            </div>
 
-        {/* Newsletter Signup */}
-        <Newsletter />
-      </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {products.map((product: any) => (
+                <Link
+                  key={product.id}
+                  to="/$countryCode/products/$handle"
+                  params={{ countryCode: cc, handle: product.handle }}
+                  className="group bg-surface-0 rounded-2xl overflow-hidden border border-border-1 hover:border-ink-0 hover:shadow-xl hover:shadow-ink-0/5 transition-all duration-300"
+                >
+                  <div className="aspect-square bg-surface-2 overflow-hidden flex items-center justify-center relative">
+                    {product.thumbnail ? (
+                      <img src={product.thumbnail} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                    ) : (
+                      <span className="text-6xl group-hover:scale-110 transition-transform duration-500">⌚</span>
+                    )}
+                    {product.variants?.[0]?.calculated_price && (
+                      <span className="absolute bottom-3 right-3 bg-ink-0 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                        {product.variants[0].calculated_price.calculated_amount.toLocaleString("ar-EG")} ج.م
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-bold text-text-100 leading-snug group-hover:text-brand-600 transition-colors">{product.title}</h3>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ============ WHY US ============ */}
+      <section className="py-24 bg-surface-0">
+        <div className="content-container">
+          <span className="font-mono text-xs tracking-[0.2em] uppercase text-brand-600 mb-3 block">{t.home.whyLabel}</span>
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-text-100 tracking-tight mb-14">
+            {t.home.whyTitle}
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border-1 overflow-hidden rounded-2xl border border-border-1">
+            {[t.home.why1, t.home.why2, t.home.why3, t.home.why4].map((f, i) => (
+              <div key={i} className="bg-surface-0 p-8 hover:bg-ink-0 hover:text-white transition-colors duration-300 group">
+                <span className="font-mono text-sm text-brand-600 group-hover:text-brand-400">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-3 text-lg font-bold">{f.title}</h3>
+                <p className="mt-2 text-sm text-text-400 group-hover:text-neutral-400 leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ CTA ============ */}
+      <section className="py-24 bg-ink-0 text-white relative overflow-hidden">
+        <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-brand-500/10 blur-[100px]" />
+        <div className="content-container relative z-10 text-center">
+          <h2 className="text-4xl md:text-6xl font-display font-black tracking-tight">{t.home.ctaTitle}</h2>
+          <p className="mt-5 text-lg text-neutral-400 max-w-xl mx-auto">{t.home.ctaDesc}</p>
+          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/$countryCode/store" params={{ countryCode: cc }} className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white px-9 py-4 rounded-full font-semibold transition-all">
+              {t.hero.cta1} <ArrowRight className="w-5 h-5 rtl:rotate-180" />
+            </Link>
+            <Link to="/$countryCode/contact" params={{ countryCode: cc }} className="inline-flex items-center gap-2 border border-neutral-700 hover:border-neutral-500 text-white px-9 py-4 rounded-full font-semibold transition-colors">
+              {t.home.contactUs}
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
